@@ -1,0 +1,69 @@
+# ========================================
+# 橘猫漫画故事生成器 - Docker Compose 配置
+# ========================================
+version: '3.8'
+
+services:
+  orange-cat-story:
+    # 使用当前目录的 Dockerfile 构建镜像
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # 容器名称
+    container_name: orange-cat-story
+
+    # 重启策略：除非手动停止，否则总是重启
+    restart: unless-stopped
+
+    # 端口映射
+    ports:
+      - "7860:7860"
+
+    # 环境变量（从 .env 文件读取）
+    environment:
+      - MODELSCOPE_API_KEY=${MODELSCOPE_API_KEY}
+      - BASE_URL=${BASE_URL:-https://api-inference.modelscope.cn/}
+      - GRADIO_SERVER_NAME=0.0.0.0
+
+    # 数据卷映射（可选：持久化生成的图片）
+    volumes:
+      - ./tmp:/tmp/orange_cat_story
+
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # 资源限制（可选，根据实际情况调整）
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 2G
+    #     reservations:
+    #       cpus: '1'
+    #       memory: 1G
+
+# ========================================
+# 使用说明
+# ========================================
+# 1. 确保已创建 .env 文件并配置 API Key
+#    cp .env.example .env
+#    vim .env
+#
+# 2. 启动服务
+#    docker-compose up -d
+#
+# 3. 查看日志
+#    docker-compose logs -f
+#
+# 4. 停止服务
+#    docker-compose down
+#
+# 5. 重新构建并启动
+#    docker-compose up -d --build
+# ========================================

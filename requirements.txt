@@ -1,0 +1,16 @@
+# 橘猫漫画故事生成器 - 依赖包
+
+# Gradio 框架
+gradio==5.34.1
+
+# AI SDK
+openai>=1.86.0
+
+# 图像处理
+Pillow>=11.3.0
+
+# HTTP 请求
+requests>=2.31.0
+
+# 环境变量管理
+python-dotenv>=1.2.1
